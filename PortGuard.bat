@@ -8,7 +8,7 @@ if %errorlevel% neq 0 (
     echo [INFO] Requesting Administrator privileges...
     powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:SELF_BAT -Verb RunAs"
     if %errorlevel% neq 0 (
-        echo [WARN] Running without Administrator rights (some process details may be hidden).
+        echo [WARN] Running without Administrator rights. Some process details may be hidden.
         powershell -NoProfile -ExecutionPolicy Bypass -Command "$raw = [System.IO.File]::ReadAllText($env:SELF_BAT, [System.Text.Encoding]::ASCII); $parts = [regex]::Split($raw, '(?m)^#__PS_START__\r?$'); if ($parts.Length -lt 2) { Write-Host '[ERROR] Marker not found.'; pause; exit 1 }; Invoke-Expression $parts[1]"
         exit /b
     )
